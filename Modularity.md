@@ -1,0 +1,6 @@
+While Auf REST is not a Java module yet, the intention is to make it so as soon as I can figure out how to run the unit tests without an issue. Currently I'm having trouble to run unit tests by Maven because of in-accessible classes. If you can provide help, please let me know. It'd be much appreciated.
+
+Once modularized, all exported classes will be under package:
+* me.ehp246.aufrest.api
+
+All code outside of this package is private.
