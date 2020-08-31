@@ -1,1 +1,1 @@
-Welcome to the auf-rest wiki!
+Welcome to Auf REST wiki!
