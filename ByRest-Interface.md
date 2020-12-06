@@ -8,17 +8,17 @@ public interface ScheduleApi {
 }
 ```
 
-#Annotated type
+# Annotated type
 `@ByRest` can be placed only on an `interface`. It does not have to be a top-level type, and can be nested inside another type.
 
 The interface name, e.g., `ScheduleApi`, is not important. 
 
 `@ByRest.value` defines target root URL for all requests originated from the interface. `@OfMapping.value` can be applied to individual method to append to the root to modify the URL for a specific method. The modification is a simple append, it can't replace the root.
 
-#Method name
+# Method name
 If a method declared by a `@ByRest` interface is not annotated by `@OfMapping`, its name must start with one of supported HTTP methods. The letter casing is not important. The framework uses the prefix in upper-case as HTTP method for the requests. The following are supported HTTP methods and example method names:
 
-|HTTP Method|Method name|
+|HTTP Method|Class Method|
 |-----------|------------|
 |GET   | get            |
 | POST |postSchedule|
@@ -36,11 +36,11 @@ public interface ScheduleApi {
 ```
 The letter casing is not important. The string is always changed to upper-case before applied.
 
-#Method parameters
-##Annotated
+# Method parameters
+## Annotated
 The framework supports the following annotations on method parameters:
 
-###`org.springframework.web.bind.annotation.RequestParam`
+### `org.springframework.web.bind.annotation.RequestParam`
 
 Use this annotation to define a query parameter name and value for the outgoing request. E.g.,
 
@@ -51,7 +51,7 @@ public interface ScheduleApi {
 }
 ```
 
-###`org.springframework.web.bind.annotation.PathVariable`
+### `org.springframework.web.bind.annotation.PathVariable`
 
 Use this annotation to define a path variable name and value. 
 ```java
@@ -63,7 +63,7 @@ public interface ScheduleApi {
 ```
 Annotated `Map<String, String>` parameter type is supported as well. Check Spring's document for the above annotations for the details.
 
-##Un-annotated
+## Un-annotated
 Method parameter that is not annotated as above is treated as request body provider.
 E.g.,
 ```java
