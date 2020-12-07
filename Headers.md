@@ -10,16 +10,16 @@ Framework headers, e.g., 'Content-Type', 'Authorization', and etc., are generate
 
 The following example shows how to set a custom application name header whose value does not change between requests and a request id that is unique for each request. The two headers will be set on all out-going requests from the application.
 ```java
-	@Bean
-	public HeaderProvider headerProvider() {
-		final var map = new HashMap<String, List<String>>();
-		map.put("x-application-name", List.of("aufrest-demo"));
+@Bean
+public HeaderProvider headerProvider() {
+    final var map = new HashMap<String, List<String>>();
+    map.put("x-application-name", List.of("aufrest-demo"));
 
-		return req -> {
-			map.put("x-aufrest-demo-request-id", List.of(UUID.randomUUID().toString()));
-			return map;
-		};
-	}
+    return req -> {
+        map.put("x-aufrest-demo-request-id", List.of(UUID.randomUUID().toString()));
+        return map;
+    };
+}
 ```
 
 # `me.ehp246.aufrest.api.rest.HeaderContext`
