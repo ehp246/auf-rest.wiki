@@ -30,6 +30,11 @@ The following example shows how to set a custom application name header whose va
 ```
 
 # `org.springframework.web.bind.annotation.RequestHeader`
-
+Use this annotation to provide a header via a `ByRest` method parameter. 
 ```java
+@ByRest("${postman.echo.base}/get")
+public interface Echo {
+	EchoResponseBody getWithHeader(@RequestHeader("x-aufrest-demo-request-id") String reqId);
+    EchoResponseBody get(@RequestHeader Map<String, List<String>> headers);
+}
 ```
