@@ -32,14 +32,12 @@ public HeaderProvider headerProvider() {
 
 ```java
 public class HeaderContextInterceptor implements HandlerInterceptor {
-
-	@Override
-	public boolean preHandle(final HttpServletRequest request, final HttpServletResponse response, final Object handler)
-			throws Exception {
-		HeaderContext.set("x-aufrest-demo-request-id", request.getHeader("x-aufrest-demo-request-id"));
-		return true;
-	}
-
+    @Override
+    public boolean preHandle(final HttpServletRequest request, final HttpServletResponse response, final Object handler)
+            throws Exception {
+        HeaderContext.set("x-aufrest-demo-request-id", request.getHeader("x-aufrest-demo-request-id"));
+        return true;
+    }
 }
 ```
 
@@ -66,7 +64,7 @@ To specify a header on a per-request basis, an application can annotate a `ByRes
 @ByRest("${postman.echo.base}/get")
 public interface Echo {
     // Single named header.
-	EchoResponseBody getWithHeaderName(@RequestHeader("x-aufrest-demo-request-id") String reqId);
+    EchoResponseBody getWithHeaderName(@RequestHeader("x-aufrest-demo-request-id") String reqId);
     // Headers with multiple values.
     EchoResponseBody getWithHeader(@RequestHeader Map<String, List<String>> headers);
     // Headers with single value.
