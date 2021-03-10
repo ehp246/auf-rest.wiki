@@ -1,4 +1,4 @@
-The framework supports the following application configuration properties.
+The framework supports the following Spring application configuration properties.
 
 # Connect Timeout
 
