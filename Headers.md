@@ -79,5 +79,3 @@ authorization
 content-type
 x-aufrest-request-id
 ```
-```
-
