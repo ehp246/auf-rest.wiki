@@ -5,6 +5,8 @@ Regardless how the header value is obtained, the framework always ignores null/e
 # Per Interface
 The following are the use cases supported by the framework on a per-interface basis.
 
+## @AuthHeader
+
 ## Basic Auth
 To call a REST endpoint that requires HTTP Basic Auth, annotate the ByRest interface as below:
 
@@ -95,7 +97,7 @@ public interface AuthProxy {
 ```
 In this case, `@Auth.value` is ignored.
 
-# AuthenticationProvider
+# AuthProvider
 The application can optionally define a Spring bean of type `me.ehp246.aufrest.api.rest.AuthenticationProvider` that applies globally to all ByRest interfaces that have the AuthType set to DEFAULT. For each request made by these interfaces, the framework calls the bean for the value of Authentication header passing in the target URI as the parameter. The returned value is set to the header **as is** for the request with no further processing.
 
 The bean is called once for each request, i.e., each invocation of a method on an interface.
@@ -107,7 +109,7 @@ The global bean only applies to the interfaces that have AuthType at DEFAULT. It
 The following is an example that implements Basic Auth for an endpoint only for the first call:
 ```java
 @Bean
-public AuthenticationProvider authProvider() {
+public AuthProvider authProvider() {
     final var countRef = new AtomicReference<Integer>(0);
     return uri -> {
         if (uri.getPath().contains("basic-auth") && countRef.get() == 0) {
