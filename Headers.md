@@ -4,8 +4,6 @@ All three sources are optional.
 
 If there are name collisions from different header sources, the values from higher-priority source overwrites the ones from the lower without warning. In another word, per-request `@RequestHeader` overwrites per-thread `HeaderContext`. `HeaderContext` overwrites global `HeaderProvider`.
 
-Framework headers, e.g., 'Content-Type', 'Authorization', and etc., are generated internally. Any values provided by these sources are ignored and have no effect on the HTTP request.
-
 # `HeaderProvider`
 
 `me.ehp246.aufrest.api.rest.HeaderProvider` is an interface an application can implement as a Spring bean to provide headers for all out-going requests. For each request, the framework passes in the `me.ehp246.aufrest.api.rest.Request` object and expects a `Map<String, List<String>>` of header names and values which it will populate HTTP request with. The following example shows how to set a custom application name header whose value does not change between requests and a request id that is unique for each request. The two headers will be set on all out-going requests from the application.
@@ -72,3 +70,14 @@ public interface Echo {
 }
 ```
 The annotation can be applied to multiple parameters on a single method. All the headers will be collected for the request in the order in which they are defined on the method signature.
+
+# Reserved Headers
+There are headers that are managed by AufRest explicitly. These headers can't be set via the above API. Values provided by these sources are ignored and have no effect on the out-going HTTP request.
+
+```
+authorization
+content-type
+x-aufrest-request-id
+```
+```
+
