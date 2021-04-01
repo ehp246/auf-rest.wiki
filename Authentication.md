@@ -1,4 +1,4 @@
-The framework manages HTTP Authentication header in a special manner. The goal is to ease implementation burden on client applications while providing flexibility for customization. It offers the application an API to the header on three levels: per-invocation annotated argument, per-ByRest interface, and application global. All are optional. 
+The framework manages HTTP Authentication header in a special manner. The goal is to ease implementation burden on client applications while providing flexibility for customization. It offers the application an API to the header on three levels: per invocation, per interface, and application global. All are optional. These three levels have descending priority order.
 
 # @AuthHeader
 
