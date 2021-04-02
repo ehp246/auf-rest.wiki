@@ -14,7 +14,7 @@ The string value is set to the header as-is. This value is of the highest priori
 If the string value is `null`, the framework will NOT set Authorization regardless the following.
 
 
-# Per Interface
+# @ByRest
 `@ByRest` allows an application to specify Authorization scheme on the endpoint on a per-interface basis.
 
 ## Basic Auth
