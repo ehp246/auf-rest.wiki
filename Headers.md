@@ -77,5 +77,6 @@ There are headers that are managed by AufRest explicitly. These headers can't be
 ```
 authorization
 content-type
+accept
 x-aufrest-request-id
 ```
