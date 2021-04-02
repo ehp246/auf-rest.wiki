@@ -73,7 +73,7 @@ public interface AuthProxy {
 For `SIMPLE` scheme, the framework takes the first, and only the first, string and sets it to the header **as is** without any changes. Additional values are ignored.
 
 ## Default
-The default behavior, that is if the interface does not specify an `@Auth` value or has `@Auth.type` set to `DEFAULT`, is to follow the optional AuthProvider bean. See [here](#AuthProvider) for details on how Authentication header is handled at application/global scope. The following are examples of interfaces using the global provider:
+The default behavior, that is if the interface does not specify an `@Auth` value or has `@Auth.scheme` set to `DEFAULT`, is to follow the optional AuthProvider bean. See [here](#AuthProvider) for details on how Authentication header is handled at application/global scope. The following are examples of interfaces using the global provider:
 
 ```java
 @ByRest(value = "${api.url}")
