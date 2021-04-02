@@ -23,6 +23,6 @@ The following is an sample configuration:
 </Configuration>
 ```
 
-When making HTTP calls, the framework sets `x-aufrest-request-id` to `org.apache.logging.log4j.ThreadContext`. It also sets it as a header for the request. The name and value are removed from the context once the response is processed.
+Before making a HTTP call, the framework sets `x-aufrest-request-id` to `org.apache.logging.log4j.ThreadContext`. It also sets it as a header for the request. The name and value are removed from the context once the response is processed.
 
 For Log4j 2 details, please visit [here](https://logging.apache.org/log4j/2.x/manual/index.html).
