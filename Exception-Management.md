@@ -6,7 +6,7 @@ Application can declare a method with a `throws` clause to catch checked excepti
 For example:
 ```java
 @ByRest("${api.base}")
-interface ExCase001 {
+interface RestApi {
     void get();
 
     void delete() throws IOException, InterruptedException;
@@ -19,8 +19,30 @@ If an `IOException` is raised from a `get()` invocation, a `RuntimeException` wi
 If an `IOException` happens on `delete()`, it will be thrown directly.
 
 # Response Exceptions
-In the case where a HTTP request is successfully made and a response is received for an invocation but the response status code is equal or greater than 300, the library will abort the invocation by throwing a `me.ehp246.aufrest.api.exception.UnhandledResponseException` which provides access to request and response objects. See its Javadoc for details. 
+In the case where a HTTP request is successfully made and a response is received for an invocation but the response status code is equal or greater than 300, the library will, by default, abort the invocation by throwing a `me.ehp246.aufrest.api.exception.UnhandledResponseException` which provides access to request and response objects. See its Javadoc for details. 
 
+To explicitly catch an error response as an exception, application can declare `throws` clause with the following supported exceptions.
+```
+RedirectionResponseException
+```
+```
+ClientErrorResponseException
+```
+```
+ServerErrorResponseException
+```
+
+For example:
+```java
+@ByRest("${api.base}")
+interface RestApi {
+    void get();
+
+    void delete() throws RedirectionResponseException;
+
+    void post() throws ClientErrorResponseException, ServerErrorResponseException;
+}
+```
 
 
 Above process does not apply to methods that declare a `HttpResponse` return. In which case, the received response object will be returned as normal return value regardless the status code.
