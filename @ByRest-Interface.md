@@ -91,7 +91,7 @@ public interface ScheduleApi {
 ```
 In case of a 2xx status code, the framework de-serializes the response body to a `Schedule` object.
 
-If the response status code is equal to or larger than 300, the invocation aborts by throwing an exception. See [here](#exception-management) for details.
+If the response status code is equal to or larger than 300, the invocation aborts by throwing an exception. See [here](https://github.com/ehp246/auf-rest/wiki/Exception-management) for details.
 
 In addition to application types, the library also supports a few special return types as documented below.
 
@@ -105,7 +105,7 @@ public interface ScheduleApi {
 }
 ```
 
-Upon invocation of such a method, the library sends out a request, waits for a response, then returns the invocation discarding the response. In another word, the library goes through the same request/response process as usual. The only difference is the response is discarded. The invocation returns normally when the response is a success, i.e., status code is 2xxx. For other cases, the usual [exception management](#exception-management) applies the . 
+Upon invocation of such a method, the library sends out a request, waits for a response, then returns the invocation discarding the response. In another word, the library goes through the same request/response process as usual. The only difference is the response is discarded. The invocation returns normally when the response is a success, i.e., status code is 2xxx. For other cases, the usual [exception management](https://github.com/ehp246/auf-rest/wiki/Exception-management) applies the . 
 
 This method signature can be used for the cases where a success confirmation is desired but not the response detail.
 
