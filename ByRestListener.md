@@ -10,4 +10,4 @@ The bean will be invoked right after a HTTP response is received. It applies onl
 
 # onException
 
-The listener will be invoked when a checked exception happens after a request is sent but before a response is received.
+The listener will be invoked when a checked exception happens after a request is sent but before a response is received. The event only applies to checked exceptions.
