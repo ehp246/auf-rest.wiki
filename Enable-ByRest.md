@@ -3,11 +3,11 @@ The annotation turns on the capability of the framework. It enables class-path s
 ```java
 @EnableByRest
 @SpringBootApplication
-class PostmanApplication {
+class ApiApplication {
     public static void main(final String[] args) {
-        SpringApplication.run(PostmanApplication.class, args);
+        SpringApplication.run(ApiApplication.class, args);
     }
 }
 ```
 
-The framework, by default, scans for `@ByRest` interfaces only in the same package and sub packages of the annotated class. Use `scan` element to specify packages to be scanned explicitly.
+The framework, by default, scans for `@ByRest` interfaces only in the same package and sub-packages of the annotated class. Use `scan` element to specify packages to be scanned explicitly.
