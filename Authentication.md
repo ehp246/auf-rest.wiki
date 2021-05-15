@@ -25,7 +25,7 @@ public AuthProvider authProvider() {
 }
 ```
 
-# Per interface
+# Per Interface
 `@ByRest` allows an application to specify Authorization scheme on a per-interface basis. The following are a few examples for common use cases. For the details, refer to the JavaDoc of `me.ehp246.aufrest.api.annotation.ByRest`.
 
 ## Basic Auth
