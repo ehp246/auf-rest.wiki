@@ -51,3 +51,13 @@ If encountered, the library will throw the above checked exceptions declared in 
 
 Above process does not apply to methods that declare a `HttpResponse` return. In which case, the received response object will be always returned as normal return value regardless the status code.
 
+For example:
+```java
+@ByRest("${api.base}")
+interface RestApi {
+    HttpResponse<String> get();
+}
+
+```
+
+For the above method, the library will always return the response, as long as one is received, and never throw a response exception.
