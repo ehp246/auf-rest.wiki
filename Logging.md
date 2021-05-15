@@ -1,4 +1,4 @@
-Logging inside of AufREST is implemented on Log4j 2 API. Log4j-api module is required by the framework at runtime. But it does not require the log4j2-core module. The application can choose its own preferred implementation.
+Logging inside of Auf REST is implemented on Log4j 2 API.
 
 Most logging is done at Debug level while HTTP requests and responses are logged at Trace level.
 
