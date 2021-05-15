@@ -8,14 +8,14 @@ public interface ScheduleApi {
 }
 ```
 
-# Annotated type
+# Annotated Type
 `@ByRest` can be placed on an `interface` and only on `interface`. The target does not have to be a top-level type, and can be nested inside another type.
 
 The interface name, e.g., `ScheduleApi`, is not important. 
 
 `@ByRest.value` defines target root URL for all requests originated from the interface. `@OfMapping.value` can be applied to individual method to append to the root to modify the URL for a specific method. The modification is a simple concatenation.
 
-# Method name
+# Method Name
 If a method declared by a `@ByRest` interface is not annotated by `@OfMapping`, its name must be prefixed with one of the supported HTTP methods. The letter casing is not important. Auf REST will use the prefix in upper-case as HTTP method for the requests. The following are supported HTTP methods and example method names:
 
 |HTTP Method|Class Method|
@@ -36,7 +36,7 @@ public interface ScheduleApi {
 ```
 The letter casing is not important. The string is always changed to upper-case before applied.
 
-# Method parameters
+# Method Parameters
 ## Annotated
 The framework supports the following annotations on method parameters:
 
@@ -79,7 +79,7 @@ Auf REST takes only the first un-annotated parameter as the body provider. If th
 
 If the method does not declare such an un-annotated parameter, the request will not have a body.
 
-# Return type
+# Return Type
 
 In most cases, once a successful response is received, i.e., HTTP status code is 2xx, the framework will de-serialize the response body to a Java object of the return type declared by the method. E.g.,
 ```java
