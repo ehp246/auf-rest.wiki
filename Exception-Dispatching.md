@@ -55,7 +55,7 @@ For example:
 ```java
 @ByRest("${api.base}")
 interface RestApi {
-    HttpResponse<String> get();
+    HttpResponse<String> delete() throws RedirectionResponseException;
 }
 
 ```
