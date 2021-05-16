@@ -6,4 +6,4 @@ Without having to implement the interfaces, the application does not need to be 
 
 Java's built-in [`java.net.http.HttpClient`](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html) introduced in JDK 11 is used for HTTP communication. There is no other dependency in this regard.
 
-If you are curious on the low-level implementation technique employed by `@ByRest`, look into [`java.lang.reflect.Proxy`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/reflect/Proxy.html) class.
+If you are curious on the low-level implementation technique employed by `@ByRest` interfaces, look into [`java.lang.reflect.Proxy`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/reflect/Proxy.html) class.
