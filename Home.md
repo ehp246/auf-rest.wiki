@@ -4,6 +4,6 @@ Welcome to Auf REST wiki!
 
 Without having to implement the interfaces, the application does not need to be concerned with test coverage for non-business logic.
 
-If you are curious on the low-level implementation technique used by the library, look into `java.lang.reflect.Proxy` class.
+Java's built-in [`java.net.http.HttpClient`](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html) introduced in JDK 11 is used for HTTP communication. There is no other dependency in this regard.
 
-Java's built-in `java.net.http.HttpClient` introduced in JDK 11 is used for HTTP communication. See the details [here](https://docs.oracle.com/en/java/javase/11/docs/api/java.net.http/java/net/http/HttpClient.html).
+If you are curious on the low-level implementation technique employed by `@ByRest`, look into [`java.lang.reflect.Proxy`](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/reflect/Proxy.html) class.
