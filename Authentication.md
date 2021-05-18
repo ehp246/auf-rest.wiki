@@ -1,6 +1,6 @@
 The framework manages HTTP Authentication header in a special manner. It offers the application an API to bind the header for a request on multiple levels. In the order of priority from low to high, the binding points are at: application global, per interface, per method, and argument passing. All these binding points are optional. A lower priority binding will be overwritten by a higher one, if one's defined.
 
-# Global Bean
+# Global `AuthProvider` Bean
 The application might define a single Spring bean of type `me.ehp246.aufrest.api.rest.AuthProvider` that applies globally to all `@ByRest` interfaces that have the scheme set to `DEFAULT`. For each request made by these interfaces, Auf REST calls the bean for the value of Authentication header passing in the `RestRequest` as the parameter. The returned value is set to the header **as is** for the request with no further processing.
 
 The bean is called once for each request, i.e., each invocation of a method on an interface.
