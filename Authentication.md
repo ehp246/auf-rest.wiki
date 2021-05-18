@@ -117,7 +117,7 @@ If specified, the named bean must exist and of `me.ehp246.aufrest.api.rest.Invoc
 
 # Argument Passing
 
-If the application wishes to bind the header value to an invocation argument, it can apply `@AuthHeader` annotation on the method parameter. The annotation indicates to Auf REST to use the `toString` value of the argument for Authorization header. E.g.,
+If the application wishes to bind the header value to an invocation argument, it can apply `@AuthHeader` annotation on a single method parameter. The annotation indicates to Auf REST to use the `toString` value of the argument for Authorization header. E.g.,
 
 ```java
 @ByRest("${api.url}")
@@ -126,5 +126,7 @@ public interface Api {
 }
 ```
 The string value is set to the header as-is. If the string value is `null`, the framework will NOT set Authorization.
+
+Only the first annotated parameter is accepted. The rest, if any, are ignored.
 
 This binding is of the highest priority. Its value overwrites all the above.
