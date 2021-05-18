@@ -4,7 +4,7 @@ All bindings are optional.
 
 If there are name collisions from different header binding points, the values from higher priority overwrites the ones from the lower without warning. In another word, `@RequestHeader` overwrites per-thread `HeaderContext`. `HeaderContext` overwrites global `HeaderProvider`.
 
-# Global Bean
+# Global `HeaderProvider` Bean
 
 `me.ehp246.aufrest.api.rest.HeaderProvider` is an interface an application can implement as a Spring bean to provide headers for all out-going requests. For each request, the framework passes in the `me.ehp246.aufrest.api.rest.RestRequest` object and expects a `Map<String, List<String>>` of header names and values which it will populate HTTP request with. The following example shows how to set a custom application name header whose value does not change between requests and a request id that is unique for each request. The two headers will be set on all out-going requests from the application.
 
