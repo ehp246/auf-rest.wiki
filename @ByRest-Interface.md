@@ -15,10 +15,12 @@ The interface name, e.g., `ScheduleApi`, is not important when it comes to REST 
 
 `@ByRest.value` defines target root URL for all requests originated from the interface. `@OfMapping.value` can be applied to individual method to append to the root to modify the URL for a specific method. The modification is simple concatenation.
 
-# Method Name
+# HTTP Method
+The HTTP method for requests is derived from the method name of the interface.
+
 If a method declared by a `@ByRest` interface is not annotated by `@OfMapping`, its name must be prefixed with one of the supported HTTP method names. The letter casing is not important. Auf REST uses the prefix in upper-case as HTTP method for outgoing requests. The following are supported HTTP methods and example method names:
 
-|HTTP Method|Class Method|
+| HTTP Method | Interface Method |
 |-----------|------------|
 | GET | get |
 | POST | postSchedule |
@@ -36,14 +38,11 @@ public interface ScheduleApi {
 ```
 The letter casing is not important. The string is always changed to upper-case for requests.
 
-# Method Parameters
-## Annotated
-The framework supports the following annotations on method parameters:
+# Query Parameters
+To define query parameters, apply the following annotation on method parameters: 
+`org.springframework.web.bind.annotation.RequestParam`
 
-### `org.springframework.web.bind.annotation.RequestParam`
-
-Use this annotation to define a query parameter name and value for the outgoing request. E.g.,
-
+E.g.,
 ```java
 @ByRest("${api.base}")
 public interface ScheduleApi {
@@ -51,9 +50,10 @@ public interface ScheduleApi {
 }
 ```
 
-### `org.springframework.web.bind.annotation.PathVariable`
+# Path Parameters
+To define path parameters, apply the following annotation on method parameters: 
+`org.springframework.web.bind.annotation.PathVariable`
 
-Use this annotation to define a path variable name and value. 
 ```java
 @ByRest("${api.base}")
 public interface ScheduleApi {
@@ -63,18 +63,16 @@ public interface ScheduleApi {
 ```
 Annotated `Map<String, String>` parameter type is supported as well. Check Spring's document for the above annotations for the details.
 
-### `org.springframework.web.bind.annotation.RequestBody`
+# Request Body
+To define a parameter for request body, apply the following annotation:
+`org.springframework.web.bind.annotation.RequestBody`
 
-Use this annotation to define the request body explicitly. 
-
-## Un-annotated
 If no `@RequestBody` is present, the first method parameter that is not annotated is treated as request body.
 E.g.,
 ```java
 @ByRest("${api.base}")
 public interface ScheduleApi { 
-    void put(@RequestParam("firstName") String firstName, @RequestParam("lastName") String lastName,
-			Schedule schedule);
+    void put(@RequestParam("firstName") String firstName, @RequestParam("lastName") String lastName, Schedule schedule);
 }
 ```
 Auf REST will use the argument of the `schedule` parameter to generate request body. 
@@ -83,7 +81,7 @@ Auf REST takes only the first un-annotated parameter as the body. If there are m
 
 If the method does not declare such an un-annotated parameter, the request will not have a body.
 
-# Return Type
+# Response and Return Type
 
 In most cases, once a successful response is received, i.e., HTTP status code is 2xx, Auf REST will de-serialize the response body to a Java object of the return type declared by the method. E.g.,
 ```java
