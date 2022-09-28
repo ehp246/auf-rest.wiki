@@ -1,4 +1,4 @@
-`@ByRest`-annotated interfaces are implemented by the library and made available as Spring beans. Method invocations on the interfaces are transformed into HTTP requests, and the responses received are returned either as business objects or thrown as exceptions depending on status code. 
+`@ByRest`-annotated interfaces are the central API supported by the library. These custom interfaces are implemented by the library automatically and made available as Spring beans. Method invocations on the interfaces are transformed into HTTP requests, and the responses received are returned either as business objects or thrown as exceptions depending on status code. 
 
 E.g., the following interface implements a simple HTTP `GET ${api.base}` that takes no query parameters and returns the response body as a list of `Schedule` objects:
 ```java
