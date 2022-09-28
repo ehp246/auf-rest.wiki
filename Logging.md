@@ -1,6 +1,6 @@
 Logging inside of Auf REST is implemented on Log4j 2 API.
 
-Most interal logging is done at Debug/Trace level.
+Most internal logging is done at Debug/Trace level.
 
 The following is an sample configuration:
 ```xml
@@ -22,7 +22,4 @@ The following is an sample configuration:
 	</Loggers>
 </Configuration>
 ```
-
-# HTTP Logging
-
 For Log4j 2 details, please visit [here](https://logging.apache.org/log4j/2.x/manual/index.html).
