@@ -1,6 +1,6 @@
 Logging inside of Auf REST is implemented on Log4j 2 API.
 
-Most logging is done at Debug level while HTTP requests and responses are logged at Trace level.
+Most interal logging is done at Debug/Trace level.
 
 The following is an sample configuration:
 ```xml
@@ -23,6 +23,6 @@ The following is an sample configuration:
 </Configuration>
 ```
 
-Before making a HTTP call, the framework sets `x-aufrest-request-id` to `org.apache.logging.log4j.ThreadContext`. It also sets it as a header for the request. The name and value are removed from the context once the response is processed.
+# HTTP Logging
 
 For Log4j 2 details, please visit [here](https://logging.apache.org/log4j/2.x/manual/index.html).
