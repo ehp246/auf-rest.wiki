@@ -8,7 +8,7 @@ public interface ScheduleApi {
 }
 ```
 
-# Annotated Type
+# Target Type
 `@ByRest` can be placed on `interface` and only on `interface`. The target does not have to be a top-level type, and can be nested inside another type.
 
 The interface name, e.g., `ScheduleApi`, is not important when it comes to REST commnunication. 
