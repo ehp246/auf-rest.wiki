@@ -1,13 +1,11 @@
-The framework manages HTTP Authentication header in a special manner. It offers the application an API to bind the header for a request on multiple levels. In the order of priority from low to high, the binding points are at: application global, per interface, per method, and argument passing. All these binding points are optional. A lower priority binding will be overwritten by a higher one, if one's defined.
+The library manages `Authorization` header outside of the API defined in [Headers](Headers.md). 
 
-# Global `AuthProvider` Bean
-The application might define a single Spring bean of type `me.ehp246.aufrest.api.rest.AuthProvider` that applies globally to all `@ByRest` interfaces that have the scheme set to `DEFAULT`. For each request made by these interfaces, Auf REST calls the bean for the value of Authentication header passing in the `RestRequest` as the parameter. The returned value is set to the header **as is** for the request with no further processing.
+The binding of the header is dicated by `me.ehp246.aufrest.api.rest.AuthScheme` value on `@ByRest.auth` for the interface.
 
-The bean is called once for each request, i.e., each invocation of a method on an interface.
+# `DEFAULT`
+In this case, `@ByRest` interfaces with `AuthScheme.DEFAULT` scheme depends on an optional Spring bean of type `me.ehp246.aufrest.api.rest.AuthProvider` to supply the header value. For each request made by these interfaces, Auf REST calls the bean for the header value passing in a `RestRequest` as the argument. The returned value is set to the header **as is** for the request with no further processing.
 
-If there is no bean of the `AuthProvider` type, or if the returned string value is null, the request will not have Authentication header.
-
-The global bean only applies to the interfaces that have scheme at `DEFAULT`.
+The bean is called once for each request, i.e., each invocation of a method on an applicable interface.
 
 The following is an example of an `AuthProvider` bean that implements Basic Auth for an endpoint only for the first call:
 
@@ -24,11 +22,15 @@ public AuthProvider authProvider() {
     };
 }
 ```
+If there is no such bean of the `AuthProvider` type, or if the returned value is null, the request will not have the header.
 
-# Per Interface
-`@ByRest` allows an application to specify Authorization scheme on a per-interface basis. The following are a few examples for common use cases. For the details, refer to the JavaDoc of `me.ehp246.aufrest.api.annotation.ByRest`.
+The global bean, if exists, only applies to the interfaces that have scheme at `DEFAULT`.
+This is the default value. 
 
-## Basic Auth
+# `NONE`
+`AuthScheme.NONE` indicates no header should be set from the interface. It is meant for an interface to bypass `AuthProvider` bean explicitly. I.e., it is only revelant when there is a `AuthProvider` bean in the application context.
+
+# `BASIC`
 To call a REST endpoint that requires HTTP Basic Auth, annotate the interface as below:
 
 ```java
@@ -37,12 +39,11 @@ public interface Api {
     ...
 }
 ```
-For `BASIC` scheme, the `value` should be two plain-text strings, the first the user name, the second the password. The framework will encode the string according to HTTP specification before setting it as the value.
+For `AuthScheme.BASIC` scheme, the `value` should be two plain-text strings, the first the user name, the second the password. The library will encode the strings according to HTTP specification before setting it as the value.
 
-While the `value` does take hard-coded strings, it's probably a good idea to use Spring placeholders and have the username and password configured by Spring.
+While the `value` does take hard-coded strings, it's usually a good idea to use Spring property placeholders and have the username and password configured externally.
 
-## Bearer Token
-
+# `BEARER`
 For an endpoint that requires Bearer token authentication, annotate the interface as below:
 ```java
 @ByRest(value = "${api.url}", auth = @Auth(scheme = Scheme.BEARER, value= "${api.token}"))
@@ -51,9 +52,9 @@ public interface Api {
 }
 ```
 
-I.e., set `scheme` to `BEARER`, `value` straight toke string with no prefix. The framework will append necessary prefix to the value.
+I.e., set `scheme` to `AuthScheme.BEARER`, `value` straight toke string with no prefix. The library will append necessary prefix to the value.
 
-When specifying `@Auth` attribute, `@Auth.scheme` defaults to `BEARER` and can be omitted. I.e.,
+When specifying `@Auth` attribute, `@Auth.scheme` defaults to `AuthScheme.BEARER` and can be omitted. I.e.,
 ```java
 @ByRest(value = "${api.url}", auth = @Auth("${api.token}"))
 public interface AuthProxy {
@@ -68,11 +69,10 @@ public interface Api {
     ...
 }
 ```
-Un-specified `@Auth` has its `scheme` set to `DEFAULT`. See [here](#Default) for details on the default behavior.
+Un-specified `@Auth` has its `scheme` set to `AuthScheme.DEFAULT`. See [here](#Default) for details on the default behavior.
 
-## Simple
-
-If the application wishes to provide a value for Authentication header directly with no processing from the framework, it should set `@Auth.scheme` to `SIMPLE`:
+# `SIMPLE`
+If the application wishes to provide a value for Authentication header directly with no additional processing, it should set `@Auth.scheme` to `AuthScheme.SIMPLE`:
 
 ```java
 @ByRest(value = "${api.url}", auth = @Auth(scheme = Scheme.SIMPLE, value = "${api.auth}"))
@@ -81,52 +81,49 @@ public interface Api {
 }
 ```
 
-For `SIMPLE` scheme, the framework takes the first, and only the first, string and sets it to the header **as is** without any changes. Additional values are ignored.
+For `SIMPLE` scheme, the library takes the first, and only the first, string and sets it to the header **as is** without any changes. Additional values are ignored.
 
-## Default
-The default behavior, that is if the interface does not specify an `@Auth` value or has `@Auth.scheme` set to `DEFAULT`, is to follow the optional `AuthProvider` bean. See [here](#AuthProvider) for details on how Authentication header is handled at application/global scope. The following are examples of interfaces using the global provider:
+# `BEAN`
+`AuthScheme.BEAN` allows an interface to set the value dynamically for each invocation and, at the same time, separate the Authentication logic to a dedicated Spring bean. 
 
+For example, the client application needs to call an API with an API key. The API keys vary by account ids and are stored in a database. The lookup from account id to the key is done as such:
 ```java
-@ByRest(value = "${api.url}")
+public interface AccountRepository extends JpaRepository<Account, Long> {
+    @AuthBean.Invoking
+    default String getAuthHeader(Long accountId) {
+        return "ApiKey " + this.findById(accountId).get().getApiKey();
+    }
+}
+```
+
+The proxy interface of the API can be annotated as such:
+```java
+@ByRest(value = "${api.url}", auth = @Auth(scheme = AuthScheme.BEAN,
+        value = { "accountRepository", "getAuthHeader" })
 public interface Api {
-    ...
+    void post(@AuthBean.Param Long accountId, ...);
 }
 ```
 
-```java
-@ByRest(value = "${api.url}", auth = @Auth(scheme = Scheme.DEFAULT, value = ""))
-public interface Api {
-    ...
-}
-```
-In this case, `value` is ignored.
+The first value, '`accountRepository`', specifies the target bean name, the second, '`getAuthHeader`', specifies the target method name.
 
-# Per Method
+For each invocation on `post`, the library invokes the target method on the bean passing in `@AuthBean.Param`-annotated arguments for the header value.
 
-A method of `@ByRest` interface can be annotated via `@OfMapping` to specify a Spring bean as the explicit header provider for the method. E.g.,:
+The library passes the `@AuthBean.Param` arguements directly to the target method. So the signature much match exactly. The method can return `null` which means the header will not be set. The returned value is convereted to `String` by `Object::toString` and set as the header as-is.
 
-```java
-@ByRest("${api.url}")
-interface Api {
-    @OfMapping(authProvider = "authOnInvocation")
-    void delete(String id);
-}
-```
+# `@AuthHeader`
 
-If specified, the named bean must exist and of `me.ehp246.aufrest.api.rest.InvocationAuthProvider` type. For each invocation of the method, Auf REST will call the bean passing in a `me.ehp246.aufrest.api.spi.Invocation` object for the value of the header.
+If the application wishes to bind the header value to an invocation argument directly, it can apply `@AuthHeader` annotation on a single method parameter. The annotation indicates to Auf REST to use the `toString` value of the argument for the header. 
 
-# Argument Passing
-
-If the application wishes to bind the header value to an invocation argument, it can apply `@AuthHeader` annotation on a single method parameter. The annotation indicates to Auf REST to use the `toString` value of the argument for Authorization header. E.g.,
-
+E.g.,
 ```java
 @ByRest("${api.url}")
 public interface Api {
     void get(@AuthHeader String basic);
 }
 ```
-The string value is set to the header as-is. If the string value is `null`, the framework will NOT set Authorization.
+The string value is set to the header as-is. If the argument is `null`, no header will be set.
 
 Only the first annotated parameter is accepted. The rest, if any, are ignored.
 
-This binding is of the highest priority. Its value overwrites all the above.
+This annotation is of the highest priority. It overwrites all the above.

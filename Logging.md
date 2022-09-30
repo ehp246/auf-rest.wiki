@@ -1,3 +1,4 @@
+# Internal
 Logging inside of Auf REST is implemented on Log4j 2 API.
 
 Most internal logging is done at Debug/Trace level.
@@ -23,3 +24,6 @@ The following is an sample configuration:
 </Configuration>
 ```
 For Log4j 2 details, please visit [here](https://logging.apache.org/log4j/2.x/manual/index.html).
+
+# HTTP Logging
+See [Application Configuration](Application-Configuration#http-logging) for HTTP requests and responses logging.

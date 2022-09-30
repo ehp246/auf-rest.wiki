@@ -28,16 +28,18 @@ me.ehp246.aufrest.connectTimeout=PT30S
 me.ehp246.aufrest.responseTimeout=PT30S
 ```
 
-# HTTP Logging
-By default, HTTP requests and responses are not logged. The library comes with an optional built-in logger: `me.ehp246.aufrest.api.rest.RestLogger` that is targeted at text-based payload. To turn this logger on, set the following:
+# REST Logger
+The library comes with a built-in request/response logger, `me.ehp246.aufrest.api.rest.RestLogger`, that is targeted at text-based HTTP payloads. To turn this logger on, set the following:
 ```
 me.ehp246.aufrest.restLogger.enabled=true
 ```
 
-By default, the 'Authorization' header is masked by the logger. To customize the headers to mask, follow the example: 
+By default, `Authorization` header is masked by the logger. To customize the headers to mask, follow this example: 
 
 ```
-me.ehp246.aufrest.restLogger.maskedHeaders=accept, authorization, Content-length
+me.ehp246.aufrest.restLogger.maskedHeaders=accept, authorization, content-length
 ```
+
+Header names are not case-sensitive.
 
 Note once the property is set, the default masking no longer applies.
