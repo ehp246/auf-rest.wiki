@@ -1,0 +1,1 @@
+The library supports the following special body types.
