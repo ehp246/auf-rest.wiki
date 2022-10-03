@@ -9,15 +9,15 @@ The application can pass in a `java.net.http.HttpResponse.BodyHandler<T>` to pro
 E.g.,
 ```java
 @ByRest("${api.url}")
-interface Api {
+public interface Api {
     <T> T get(BodyHandler<T> handler);
 }
 ```
 
-For details on the API, see [here](https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpResponse.BodyHandler.html).
+For details on the Java API, see [here](https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpResponse.BodyHandler.html).
 
 # Body Handler Bean
-To separate and reuse the response processing logic to a dedicated bean, the application can take advantage of `@OfMapping.responseBodyHandler` or `@ByRest.responseBodyHandler`.
+To separate the response processing logic to a dedicated bean and promote reuse, the application can take advantage of `@OfMapping.responseBodyHandler` and `@ByRest.responseBodyHandler`.
 
 First, define a bean as such:
 ```java
@@ -30,12 +30,13 @@ BodyHandler<String> asStringHandler() {
 Then, reference its name in the annotation:
 ```java
 @ByRest("${api.url}")
-interface Api {
+public interface Api {
     @OfMapping(value = "", responseBodyHandler = "asString")
     String get();
 }
 ```
-If both specified, `@OfMapping` takes the precedence before `@ByRest`.
+Response body handler bean are supported by both `@ByRest` and `@OfMapping`.
+If both are specified, `@OfMapping` takes the precedence over `@ByRest`.
 
 # `java.net.http.HttpResponse<T>`
 The application can access the `HttpResponse` object by declaring it as the return type. 
@@ -43,7 +44,7 @@ The application can access the `HttpResponse` object by declaring it as the retu
 E.g.,
 ```java
 @ByRest("${api.url}")
-interface Api {
+public interface Api {
     @OfMapping(value = "", responseBodyHandler = "asString")
     HttpResponse<String> get();
 }
@@ -54,7 +55,7 @@ To return generic types without custom body handlers, use `@Reifying` to specify
 
 ```java
 @ByRest("${api.url}")
-interface Api {
+public interface Api {
     @Reifying(Integer.class)
     List<Integer> get();
 
@@ -64,5 +65,5 @@ interface Api {
 ```
 
 # `void` and `Void`
-In this case, the invocation will return without a return value and the response body will be discarded if the request is succesful. See [Exceptions](Exceptions.md) for details on the definition of succesful status codes.
+In this case, the invocation will return without a return value and the response body will be discarded if the request is succesful. See [here](Exceptions.md) for details on the definition of succesful status codes.
 

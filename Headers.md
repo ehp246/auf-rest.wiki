@@ -69,9 +69,9 @@ CompletableFuture.supplyAsync(() -> {
 
 E.g.:
 ```java
-@ByRest(value = "${postman.echo.base}/get", headers = { "x-app-name", "${spring.application.name}" })
-interface Echo {
-    EchoResponse get();
+@ByRest(value = "${api.base}", headers = { "x-app-name", "${spring.application.name}" })
+public interface Api {
+    Schedule get();
 }
 ```
 
@@ -79,14 +79,14 @@ interface Echo {
 To pass a header as an argument on a per-invocation basis, an application can annotate a parameter with Spring's `org.springframework.web.bind.annotation.RequestHeader`. Auf REST will set the header to the parameter value on invocation. The following example shows a few types this annotation can be applied to. 
 
 ```java
-@ByRest("${postman.echo.base}/get")
-public interface Echo {
+@ByRest("${api.base}")
+public interface Api {
     // Single named header.
-    EchoResponse getWithHeaderName(@RequestHeader("x-aufrest-demo-request-id") String reqId);
+    Schedule getWithHeaderName(@RequestHeader("x-aufrest-demo-request-id") String reqId);
     // Headers with multiple values.
-    EchoResponse getWithHeader(@RequestHeader Map<String, List<String>> headers);
+    Schedule getWithHeader(@RequestHeader Map<String, List<String>> headers);
     // Headers with single value.
-    EchoResponse getWithHeader(@RequestHeader Map<String, String> headers);
+    Schedule getWithHeader(@RequestHeader Map<String, String> headers);
 }
 ```
 
@@ -95,7 +95,7 @@ The annotation can be applied to multiple parameters on a single method. All the
 # Reserved Headers
 Some headers are managed by Auf REST explicitly. These headers can't be set via the above API. Values provided at these binding points are ignored and have no effect on the out-going HTTP request.
 
-E.g.
+E.g.,
 ```
 authorization
 content-type

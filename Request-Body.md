@@ -3,10 +3,17 @@ The library determines the request body parameter and its transformation to HTTP
 # `application/x-www-form-urlencoded`
 If the content type is set to this value, the query parameters, parameters annotated by `@RequestParam`, will be sent as the HTTP body. Any specified body paramter as documented from below is ignored. 
 
+E.g.,
+```java
+@ByRest(value = "${api.base}", contentType = "application/x-www-form-urlencoded")
+public interface Api {
+    void post(@RequestParam("name") String name);
+}
+```
 Note the value applies even when there is no query parameter declared on the method.
 
 # Recognized Types
-It looks for and recognizes the following types, in the descending priority order as listed, first on the method signature as the body parameter. The content type is defined by `@ByRest`. If un-specified, the content type is set to `application/json`.
+The library looks for and recognizes the following types, in the descending priority order as listed, first on the method signature as the body parameter. The content type is defined by `@ByRest`. If un-specified, the content type is set to `application/json`.
 1. `java.net.http.HttpRequest.BodyPublisher`
 1. `java.io.InputStream`
 1. `java.nio.file.Path`

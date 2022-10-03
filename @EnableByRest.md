@@ -1,4 +1,4 @@
-The annotation turns on the capability of the library. It enables class-path scanning of `@ByRest` interfaces and registers them as injectable Spring beans. As the Enable annotations from Spring Boot, it's usually applied to the application class as below:
+The annotation turns on the capability of the library. It scans for `@ByRest` interfaces and registers them as injectable Spring beans. As with the Enable annotations from Spring Boot, it's usually applied to the application class as below:
 
 ```java
 @EnableByRest

@@ -6,7 +6,7 @@ An application can declare a method with `throws` clause to catch checked except
 For example:
 ```java
 @ByRest("${api.base}")
-interface RestApi {
+public interface Api {
     void get();
 
     void delete() throws IOException, InterruptedException;
@@ -39,7 +39,7 @@ If the response status code is greater than 599, ``UnhandledResponseException``,
 For example:
 ```java
 @ByRest("${api.base}")
-interface RestApi {
+public interface Api {
     void get();
 
     void delete() throws RedirectionResponseException;
@@ -54,7 +54,7 @@ Above dispatching process does not apply to methods that declare a `HttpResponse
 For example:
 ```java
 @ByRest("${api.base}")
-interface RestApi {
+public interface Api {
     HttpResponse<String> delete() throws RedirectionResponseException;
 }
 

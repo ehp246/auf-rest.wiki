@@ -26,4 +26,4 @@ The following is an sample configuration:
 For Log4j 2 details, please visit [here](https://logging.apache.org/log4j/2.x/manual/index.html).
 
 # HTTP Logging
-See [Application Configuration](Application-Configuration#http-logging) for HTTP requests and responses logging.
+See [here](Application-Configuration.md) for HTTP requests and responses logging.

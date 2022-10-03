@@ -34,7 +34,7 @@ This is the default value.
 To call a REST endpoint that requires HTTP Basic Auth, annotate the interface as below:
 
 ```java
-@ByRest(value = "${api.url}", auth = @Auth(scheme = Scheme.BASIC, value = { "${username}", "${password}" }))
+@ByRest(value = "${api.base} ", auth = @Auth(scheme = Scheme.BASIC, value = { "${username}", "${password}" }))
 public interface Api {
     ...
 }
@@ -46,7 +46,7 @@ While the `value` does take hard-coded strings, it's usually a good idea to use 
 # `BEARER`
 For an endpoint that requires Bearer token authentication, annotate the interface as below:
 ```java
-@ByRest(value = "${api.url}", auth = @Auth(scheme = Scheme.BEARER, value= "${api.token}"))
+@ByRest(value = "${api.base} ", auth = @Auth(scheme = Scheme.BEARER, value= "${api.token}"))
 public interface Api {
     ...
 }
@@ -56,15 +56,15 @@ I.e., set `scheme` to `AuthScheme.BEARER`, `value` straight toke string with no 
 
 When specifying `@Auth` attribute, `@Auth.scheme` defaults to `AuthScheme.BEARER` and can be omitted. I.e.,
 ```java
-@ByRest(value = "${api.url}", auth = @Auth("${api.token}"))
-public interface AuthProxy {
+@ByRest(value = "${api.base} ", auth = @Auth("${api.token}"))
+public interface Api {
     ...
 }
 ```
 
 Note the above is different from un-specified `@Auth` such as:
 ```java
-@ByRest(value = "${api.url}")
+@ByRest(value = "${api.base} ")
 public interface Api {
     ...
 }
@@ -75,7 +75,7 @@ Un-specified `@Auth` has its `scheme` set to `AuthScheme.DEFAULT`. See [here](#D
 If the application wishes to provide a value for Authentication header directly with no additional processing, it should set `@Auth.scheme` to `AuthScheme.SIMPLE`:
 
 ```java
-@ByRest(value = "${api.url}", auth = @Auth(scheme = Scheme.SIMPLE, value = "${api.auth}"))
+@ByRest(value = "${api.base} ", auth = @Auth(scheme = Scheme.SIMPLE, value = "${api.auth}"))
 public interface Api {
     ...
 }
@@ -98,7 +98,7 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
 The proxy interface of the API can be annotated as such:
 ```java
-@ByRest(value = "${api.url}", auth = @Auth(scheme = AuthScheme.BEAN,
+@ByRest(value = "${api.base} ", auth = @Auth(scheme = AuthScheme.BEAN,
         value = { "accountRepository", "getAuthHeader" })
 public interface Api {
     void post(@AuthBean.Param Long accountId, ...);
@@ -117,7 +117,7 @@ If the application wishes to bind the header value to an invocation argument dir
 
 E.g.,
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base} ")
 public interface Api {
     void get(@AuthHeader String basic);
 }
