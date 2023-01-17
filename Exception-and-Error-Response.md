@@ -18,7 +18,7 @@ If an `IOException` is raised from a `get()` invocation, a `RuntimeException` wi
 
 If an `IOException` happens on `delete()`, it will be thrown directly.
 
-# Error Response Exceptions
+# Error Response
 In the case where a HTTP request is made and a response is received but the response status code is equal or greater than 300, the library will abort the invocation by throwing a `me.ehp246.aufrest.api.exception.UnhandledResponseException` which provides access to request and response objects. See its JavaDoc for details. 
 
 To explicitly catch an error response as a checked exception, a method can declare `throws` clause with the following exceptions:
