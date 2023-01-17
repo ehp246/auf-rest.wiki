@@ -38,3 +38,8 @@ For the found body parameter, the library follows this process:
 1. If the content type is set to `application/json`, the argument will be transformed to JSON text.
 1. Otherwise, the library raises an `IllegalArgumentException` on the invocation.
 
+# Serialization to JSON
+## Parameter Type
+When serializing a body parameter, Auf REST respects the declared type from the method signature. For details, see <a href='https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.14.1/com/fasterxml/jackson/databind/ObjectMapper.html#writerFor-java.lang.Class-'>here</a>
+
+## <a href='https://javadoc.io/doc/com.fasterxml.jackson.core/jackson-annotations/2.13.3/com/fasterxml/jackson/annotation/JsonView.html'>`@JsonView`</a>
