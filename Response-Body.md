@@ -1,6 +1,6 @@
 By default, Auf REST de-serializes response body using the [`aufRestObjectMapper`](https://github.com/ehp246/auf-rest/wiki/ObjectMapper) bean to a business object of the return type as declared by the method. 
 
-The following are a few ways to overwrite this behavior for advanced use cases. They are documented in the order of priority from high to low.
+The following are a few ways to customize the process. They are documented in the order of priority from high to low. 
 
 # Custom handlers
 ## Body Handler Parameter
