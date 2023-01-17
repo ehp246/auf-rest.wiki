@@ -1,4 +1,4 @@
-Auf REST requires a Jackson's ObjectMapper at runtime under the bean name of 'aufRestObjectMapper'. 
+Auf REST requires a Jackson's ObjectMapper at runtime under the bean name of '`aufRestObjectMapper`'. 
 
 It tries to resolve this bean during startup:
 1. First, it looks for a bean with the name: 'aufRestObjectMapper'. If found, the definition will be used.
