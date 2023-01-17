@@ -40,7 +40,7 @@ For the found body parameter, the library follows this process:
 
 # Serialization to JSON
 ## Parameter Type
-When serializing a body parameter, Auf REST respects the declared type from the method signature. An argument that is of a polymorphic type might result in different JSON payload depending on the declared parameter type on the method. For details, see <a href='https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.14.1/com/fasterxml/jackson/databind/ObjectMapper.html#writerFor-java.lang.Class-'>here</a>
+When serializing a body parameter, Auf REST respects the declared type from the method signature. An argument that is of a polymorphic type might result in different JSON payload depending on the declared parameter type on the method. For details, see <a href='https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.14.1/com/fasterxml/jackson/databind/ObjectMapper.html#writerFor-java.lang.Class-'>here</a>.
 
 ## `@JsonView`
 Auf REST supports `@JsonView` on the request body. E.g.,:
