@@ -111,7 +111,7 @@ For each invocation on `post`, the library invokes the target method on the bean
 
 The library passes the `@AuthBean.Param` arguments directly to the target method. So the signature much match exactly. The method can return `null` which means the header will not be set. The returned value is converted to `String` by `Object::toString` and set as the header as-is.
 
-# `@AuthHeader`
+# `@OfAuth`
 
 If the application wishes to bind the header value to an invocation argument directly, it can apply `@OfAuth` annotation on a single method parameter. The annotation indicates to Auf REST to use the `toString` value of the argument for the header. 
 
