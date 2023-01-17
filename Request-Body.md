@@ -40,6 +40,15 @@ For the found body parameter, the library follows this process:
 
 # Serialization to JSON
 ## Parameter Type
-When serializing a body parameter, Auf REST respects the declared type from the method signature. For details, see <a href='https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.14.1/com/fasterxml/jackson/databind/ObjectMapper.html#writerFor-java.lang.Class-'>here</a>
+When serializing a body parameter, Auf REST respects the declared type from the method signature. An argument that is of a polymorphic type might result in different JSON payload depending on the declared parameter type on the method. For details, see <a href='https://javadoc.io/static/com.fasterxml.jackson.core/jackson-databind/2.14.1/com/fasterxml/jackson/databind/ObjectMapper.html#writerFor-java.lang.Class-'>here</a>
 
-## <a href='https://javadoc.io/doc/com.fasterxml.jackson.core/jackson-annotations/2.13.3/com/fasterxml/jackson/annotation/JsonView.html'>`@JsonView`</a>
+## `@JsonView`
+Auf REST supports `@JsonView` on the request body. E.g.,:
+```java
+@ByRest("${api.base}")
+interface Api {
+    void post(@JsonView(RestView.class) Account account);
+}
+```
+
+Auf REST provides a built-in class `me.ehp246.aufrest.api.spi.RestView` which applications can take advantage of to reduce boiler-plate code. For details on `@JsonView`, see <a href='https://javadoc.io/doc/com.fasterxml.jackson.core/jackson-annotations/2.13.3/com/fasterxml/jackson/annotation/JsonView.html'>here</a>.
