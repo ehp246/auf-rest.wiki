@@ -1,12 +1,12 @@
-Auf REST allows an application to provide HTTP headers at multiple binding points for out-going requests. From the lowest priority to the highest, they are:
+Auf REST allows an application to provide HTTP headers at multiple binding points for out-going requests. Sorted by the lowest priority to the highest, they are:
 
 1. Global `HeaderProvider` bean that provides headers for the whole application
 1. Static methods on `HeaderContext` class that provide headers on a per-thread scope
 1. `@ByRest.headers` that provides headers for all methods on the proxy interface
-1. `@RequestHeader` annotation that is applied to `@ByRest`-interface parameters to bind headers at argument passing.
+1. `@OfHeader` annotation that is applied to `@ByRest`-interface parameters to bind headers at argument passing.
 
 If there are name collisions from different header binding points, the values from higher-priority point overwrite the ones from the lower without warning. The values from different binding points are NOT appended together on the out-going request. In another word, given the same header name:
-1. `@RequestHeader` overwrites `@ByRest.headers`
+1. `@OfHeader` overwrites `@ByRest.headers`
 1. `@ByRest.headers` overwrites `HeaderContext`
 1. `HeaderContext` overwrites `HeaderProvider`
 
@@ -65,7 +65,7 @@ CompletableFuture.supplyAsync(() -> {
 ```
 
 # Per Interface
-`@ByRest.headers` allows an applcation to provide headers on a per-proxy-interface scope. 
+`@ByRest.headers` allows an application to provide headers on a per-interface scope. 
 
 E.g.:
 ```java
@@ -76,21 +76,21 @@ public interface Api {
 ```
 
 # Per Invocation
-To pass a header as an argument on a per-invocation basis, an application can annotate a parameter with Spring's `org.springframework.web.bind.annotation.RequestHeader`. Auf REST will set the header to the parameter value on invocation. The following example shows a few types this annotation can be applied to. 
+To pass a header as an argument on a per-invocation basis, a method can annotate a parameter with `@OfHeader`. Auf REST will set the header to the parameter value on invocation. The following example shows a few types this annotation can be applied to. 
 
 ```java
 @ByRest("${api.base}")
 public interface Api {
     // Single named header.
-    Schedule getWithHeaderName(@RequestHeader("x-aufrest-demo-request-id") String reqId);
+    Schedule getWithHeaderName(@OfHeader("x-aufrest-request-id") String reqId);
     // Headers with multiple values.
-    Schedule getWithHeader(@RequestHeader Map<String, List<String>> headers);
+    Schedule getWithHeader(@OfHeader Map<String, List<String>> headers);
     // Headers with single value.
-    Schedule getWithHeader(@RequestHeader Map<String, String> headers);
+    Schedule getWithHeader(@OfHeader Map<String, String> headers);
 }
 ```
 
-The annotation can be applied to multiple parameters on a single method. All the headers will be collected for the request in the order in which they are defined on the method signature.
+The annotation can be applied to multiple parameters on a single method. All values will be collected for the request in the order in which they are defined on the method signature.
 
 # Reserved Headers
 Some headers are managed by Auf REST explicitly. These headers can't be set via the above API. Values provided at these binding points are ignored and have no effect on the out-going HTTP request.
