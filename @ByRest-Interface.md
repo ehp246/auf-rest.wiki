@@ -80,7 +80,7 @@ If the method does not declare such an un-annotated parameter, the request will 
 
 See [here](Request-Body.md) for more.
 
-# Response and Return Type
+# Response and Return
 
 In most cases, once a successful response is received, i.e., HTTP status code is 2xx, Auf REST will de-serialize the response body to a Java object of the return type declared by the method. E.g.,
 ```java
