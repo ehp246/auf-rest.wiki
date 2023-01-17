@@ -26,4 +26,4 @@ The following is an sample configuration:
 For Log4j 2 details, please visit [here](https://logging.apache.org/log4j/2.x/manual/index.html).
 
 # HTTP Logging
-See [here](Application-Configuration.md) for HTTP requests and responses logging.
+See [here](https://github.com/ehp246/auf-rest/wiki/Configuration) for HTTP requests and responses logging.
