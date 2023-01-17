@@ -24,11 +24,11 @@ For `Path` body, the content type will be set to `multipart/form-data` regardles
 If there is no parameter of the above types, the library looks for the first parameter annotated by `@OfBody`. If one is found, it is accepted as the body parameter. The rest are ignored.
 
 If no explicitly-annotated parameter is found, the library looks for the first parameter that is not annotated by any of the following:
-1. OfHeader
-1. OfPath
-1. OfQuery
-1. OfAuth
-1. AuthBean.Param
+1. `OfHeader`
+1. `@OfPath`
+1. `@OfQuery`
+1. `@OfAuth`
+1. `@AuthBean.Param`
 
 The first one, if one exists, is accepted as the body parameter. If none is found, the request will have no body. 
 
