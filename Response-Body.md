@@ -101,9 +101,8 @@ Auf REST supports Jackson's `@JsonView` on response body. E.g.,
 ```java
 @ByRest("${api.base}")
 public interface Api {
-    @OfResponse(body = @BodyOf({ ArrayList.class, Account.class }))
     @JsonView(RestView.class)
-    List<Account> get();
+    Account get();
 }
 ```
 
