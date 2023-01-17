@@ -9,7 +9,7 @@ The method can pass in a `java.net.http.HttpResponse.BodyHandler<T>` to process 
 
 E.g.,
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base}")
 public interface Api {
     <T> T get(BodyHandler<T> handler);
 }
@@ -30,7 +30,7 @@ BodyHandler<String> asStringHandler() {
 
 Then, reference its name in the annotation:
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base}")
 public interface Api {
     @OfResponse(handler = "asString")
     String get();
@@ -43,7 +43,7 @@ The application can access the `HttpResponse` object by declaring it as the retu
 
 E.g.,
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base}")
 public interface Api {
     @OfResponse(handler = "asString")
     HttpResponse<String> get();
@@ -55,7 +55,7 @@ Applications can access the response headers by declaring it as the return type.
 
 For all headers:
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base}")
 public interface Api {
     HttpHeaders get();
 
@@ -66,7 +66,7 @@ public interface Api {
 
 Named headers:
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base}")
 public interface Api {
     @OfResponse(value = Bind.HEADER, header = "x-aufrest-header")
     String get();
@@ -81,7 +81,7 @@ In above cases, response body will be discarded.
 To return generic types without custom body handlers, use `@OfResponse.body` to specify the type parameters that are not available at runtime:
 
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base}")
 public interface Api {
     @OfResponse(body = @BodyOf({ ArrayList.class, Account.class }))
     List<Account> get();
@@ -99,7 +99,7 @@ In this case, the invocation will return without a return value and the response
 Auf REST supports Jackson's `@JsonView` on response body. E.g.,
 
 ```java
-@ByRest("${api.url}")
+@ByRest("${api.base}")
 public interface Api {
     @OfResponse(body = @BodyOf({ ArrayList.class, Account.class }))
     @JsonView(RestView.class)
