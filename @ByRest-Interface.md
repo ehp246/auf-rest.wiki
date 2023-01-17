@@ -38,7 +38,7 @@ public interface ScheduleApi {
 ```
 The letter casing is not important. The string is always changed to upper-case for requests.
 
-# Query Parameters
+# Query
 To define query parameters, apply `@OfQuery`
 
 E.g.,
@@ -49,7 +49,7 @@ public interface ScheduleApi {
 }
 ```
 
-# Path Parameters
+# Path
 To define path parameters, apply `@OfPath`
 
 ```java
