@@ -1,4 +1,4 @@
-The library manages `Authorization` header outside of the API defined in [Headers](Headers.md). 
+The library manages `Authorization` header outside of the API defined in [Headers](https://github.com/ehp246/auf-rest/wiki/Headers). 
 
 The binding of the header is dicated by `me.ehp246.aufrest.api.rest.AuthScheme` value on `@ByRest.auth` for the interface.
 
