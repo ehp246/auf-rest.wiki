@@ -1,8 +1,14 @@
-As of now Jackson is the only JSON provider used during development and testing. Jackson's core and databind modules are required at the runtime. 
+Auf REST requires a Jackson's ObjectMapper at runtime under the bean name of 'aufRestObjectMapper'. 
 
-During application boot-up the library looks for an `ObjectMapper` bean in Spring's application context. This bean is required by the library. It should be provided either by Spring or by the application. Spring Boot usually registers one if Jackson is on the class path which will be used by the librarry. 
+It tries to resolve this bean during startup:
+1. First, it looks for a bean with the name: 'aufRestObjectMapper'. If found, the definition will be used.
+1. If no 'aufRestObjectMapper' is found, it looks for a bean named 'objectMapper'. If found, this definition will be used for 'aufRestObjectMapper'. 
+1. If no 'objectMapper' is found, the library will define a bean under the name of 'aufRestObjectMapper'.
 
-An option to define the bean is by the following:
+With the above process, an application can customize the ObjectMapper specifically for Auf REST as below:
 ```java
-@Import(me.ehp246.aufjms.api.spi.JacksonConfig.class)
+@Bean
+public ObjectMapper aufRestObjectMapper() {
+    return new ObjectMapper();
+}
 ```
