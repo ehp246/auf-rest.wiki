@@ -106,3 +106,5 @@ public interface Api {
     List<Account> get();
 }
 ```
+
+Auf REST provides a built-in class `me.ehp246.aufrest.api.spi.RestView` which applications can take advantage of to reduce boiler-plate code. For details on `@JsonView`, see <a href='https://javadoc.io/doc/com.fasterxml.jackson.core/jackson-annotations/2.13.3/com/fasterxml/jackson/annotation/JsonView.html'>here</a>.
