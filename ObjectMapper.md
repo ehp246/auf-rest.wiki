@@ -1,4 +1,4 @@
-Auf REST requires Jackson's ObjectMapper at runtime. 
+Auf REST requires <a href='https://github.com/FasterXML/jackson'>Jackson's</a> ObjectMapper at runtime. 
 
 It tries to resolve this dependency in following process:
 1. First, it looks for a bean with the name: `aufRestObjectMapper`. If found, the bean will be used.
