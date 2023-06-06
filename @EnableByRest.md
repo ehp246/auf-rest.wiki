@@ -3,9 +3,9 @@ The annotation turns on the capability of the library. It scans for `@ByRest` in
 ```java
 @EnableByRest
 @SpringBootApplication
-class ApiApplication {
+class ApiClientApplication {
     public static void main(final String[] args) {
-        SpringApplication.run(ApiApplication.class, args);
+        SpringApplication.run(ApiClientApplication.class, args);
     }
 }
 ```
