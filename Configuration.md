@@ -43,3 +43,5 @@ me.ehp246.aufrest.rest-logger.masked-headers=accept, authorization, content-leng
 Header names are case-insensitive.
 
 Note once the property is set, the default masking no longer applies. I.e., `Authorization` needs to be included explicitly to have it masked.
+
+REST Logger is built on top of SLF4J. An actual logger implementation, e.g., Apache Log4J, should be provided by the application.
